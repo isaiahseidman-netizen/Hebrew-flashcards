@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Hebrew Vocabulary Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#0E1820;
+    --bg-1:#16242F;
+    --bg-2:#1E323F;
+    --surface:#1C2C3A;
+    --surface-2:#223647;
+    --gold:#C9A14A;
+    --gold-soft:rgba(201,161,74,0.35);
+    --sand:#E8DCC8;
+    --sand-dim:#A9B4BC;
+    --clay:#C06B4F;
+    --teal:#6FA8A0;
+    --danger:#C06B4F;
+    --radius:22px;
+    --shadow: 0 24px 60px -20px rgba(0,0,0,0.6), 0 2px 0 rgba(255,255,255,0.02) inset;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    background:
+      radial-gradient(1.5px 1.5px at 8% 12%, rgba(232,220,200,0.55), transparent),
+      radial-gradient(1px 1px at 22% 28%, rgba(232,220,200,0.35), transparent),
+      radial-gradient(1.5px 1.5px at 35% 8%, rgba(232,220,200,0.45), transparent),
+      radial-gradient(1px 1px at 48% 22%, rgba(232,220,200,0.3), transparent),
+      radial-gradient(1.5px 1.5px at 64% 14%, rgba(232,220,200,0.5), transparent),
+      radial-gradient(1px 1px at 78% 26%, rgba(232,220,200,0.3), transparent),
+      radial-gradient(1.5px 1.5px at 90% 10%, rgba(232,220,200,0.45), transparent),
+      radial-gradient(1px 1px at 12% 40%, rgba(232,220,200,0.25), transparent),
+      radial-gradient(1.5px 1.5px at 58% 38%, rgba(232,220,200,0.3), transparent),
+      radial-gradient(1px 1px at 85% 45%, rgba(232,220,200,0.25), transparent),
+      linear-gradient(160deg, var(--bg-0) 0%, var(--bg-1) 55%, var(--bg-2) 100%);
+    background-attachment:fixed;
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--sand);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:env(safe-area-inset-top,0) 16px calc(env(safe-area-inset-bottom,0) + 16px);
+  }
+
+  .app{
+    width:100%;
+    max-width:480px;
+    display:flex;
+    flex-direction:column;
+    min-height:100dvh;
+    padding-top:18px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .title-row{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+  }
+  h1{
+    font-family:'Frank Ruhl Libre', serif;
+    font-weight:700;
+    font-size:1.3rem;
+    margin:0;
+    color:var(--sand);
+    letter-spacing:0.01em;
+  }
+  .count-badge{
+    font-family:'Inter',sans-serif;
+    font-size:0.72rem;
+    font-weight:600;
+    color:var(--bg-0);
+    background:var(--gold);
+    border-radius:999px;
+    padding:3px 10px;
+    white-space:nowrap;
+  }
+  .subtitle{
+    font-size:0.78rem;
+    color:var(--sand-dim);
+    margin:0;
+  }
+  .progress-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:0.72rem;
+    color:var(--sand-dim);
+  }
+  .progress-track{
+    flex:1;
+    height:4px;
+    background:rgba(255,255,255,0.08);
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--teal), var(--gold));
+    border-radius:999px;
+    transition:width 0.3s ease;
+  }
+  @media (prefers-reduced-motion:reduce){ .progress-fill{transition:none;} }
+
+  /* ---------- Letter strip ---------- */
+  .letter-strip{
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    padding:2px 2px 10px;
+    margin-bottom:6px;
+    scrollbar-width:none;
+  }
+  .letter-strip::-webkit-scrollbar{display:none;}
+  .letter-pill{
+    flex:0 0 auto;
+    font-family:'Frank Ruhl Libre',serif;
+    font-size:0.95rem;
+    color:var(--sand-dim);
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.07);
+    border-radius:999px;
+    padding:5px 11px;
+    cursor:pointer;
+    transition:background .15s, color .15s, border-color .15s;
+  }
+  .letter-pill:hover{background:rgba(255,255,255,0.08);}
+  .letter-pill.active{
+    color:var(--bg-0);
+    background:var(--gold);
+    border-color:var(--gold);
+    font-weight:700;
+  }
+  .letter-strip.disabled{
+    opacity:0.35;
+    pointer-events:none;
+  }
+  .shuffled-note{
+    font-size:0.72rem;
+    color:var(--sand-dim);
+    text-align:center;
+    padding:6px 0 10px;
+    font-style:italic;
+    font-family:'Source Serif 4',serif;
+  }
+
+  /* ---------- Card ---------- */
+  .stage{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:6px 0 22px;
+  }
+  .card-wrap{
+    width:100%;
+    aspect-ratio:3/4;
+    max-height:60vh;
+    perspective:1600px;
+    position:relative;
+  }
+  .star-btn{
+    position:absolute;
+    top:12px;
+    right:12px;
+    z-index:5;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.1);
+    background:rgba(14,24,32,0.55);
+    backdrop-filter:blur(6px);
+    color:var(--gold);
+    font-size:1.15rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:transform .15s;
+  }
+  .star-btn:active{transform:scale(0.9);}
+  .star-btn[aria-pressed="true"]{
+    background:var(--gold);
+    color:var(--bg-0);
+  }
+
+  .sound-btn{
+    position:absolute;
+    top:12px;
+    left:12px;
+    z-index:5;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.1);
+    background:rgba(14,24,32,0.55);
+    backdrop-filter:blur(6px);
+    color:var(--teal);
+    font-size:1.05rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:transform .15s;
+  }
+  .sound-btn:active{transform:scale(0.9);}
+  .sound-btn.speaking{
+    animation:pulse 0.9s ease-in-out infinite;
+    color:var(--bg-0);
+    background:var(--teal);
+  }
+  @keyframes pulse{
+    0%,100%{ box-shadow:0 0 0 0 rgba(111,168,160,0.5); }
+    50%{ box-shadow:0 0 0 7px rgba(111,168,160,0); }
+  }
+  @media (prefers-reduced-motion:reduce){ .sound-btn.speaking{ animation:none; } }
+
+  #toast{
+    position:fixed;
+    bottom:max(env(safe-area-inset-bottom,0px), 18px);
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(15,22,28,0.95);
+    color:var(--sand);
+    padding:9px 16px;
+    border-radius:999px;
+    font-size:0.75rem;
+    border:1px solid rgba(255,255,255,0.08);
+    z-index:50;
+    opacity:0;
+    transition:opacity .3s;
+    pointer-events:none;
+    max-width:80vw;
+    text-align:center;
+  }
+
+  .card-inner{
+    position:relative;
+    width:100%;
+    height:100%;
+    border-radius:var(--radius);
+    transform-style:preserve-3d;
+    transition:transform 0.55s cubic-bezier(.2,.7,.3,1);
+    cursor:pointer;
+  }
+  .card-wrap.flipped .card-inner{ transform:rotateY(180deg); }
+  @media (prefers-reduced-motion:reduce){ .card-inner{transition:none;} }
+
+  .face{
+    position:absolute;
+    inset:0;
+    border-radius:var(--radius);
+    backface-visibility:hidden;
+    display:flex;
+    flex-direction:column;
+    background:
+      radial-gradient(140% 90% at 15% 0%, rgba(201,161,74,0.10), transparent 55%),
+      var(--surface);
+    border:1px solid rgba(255,255,255,0.07);
+    box-shadow:var(--shadow);
+    padding:26px 22px;
+    overflow:hidden;
+  }
+  .face::after{
+    content:"";
+    position:absolute;
+    inset:10px;
+    border:1px solid var(--gold-soft);
+    border-radius:calc(var(--radius) - 8px);
+    pointer-events:none;
+    opacity:0.5;
+  }
+
+  .face-front{
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  .group-tag{
+    position:absolute;
+    top:16px;
+    left:18px;
+    font-size:0.7rem;
+    color:var(--gold);
+    border:1px solid var(--gold-soft);
+    border-radius:999px;
+    padding:3px 10px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    letter-spacing:0.02em;
+  }
+  .heb-word{
+    font-family:'Frank Ruhl Libre', serif;
+    font-weight:700;
+    font-size:clamp(2.6rem, 13vw, 4.6rem);
+    line-height:1.15;
+    color:var(--sand);
+    direction:rtl;
+    word-break:break-word;
+  }
+  .flip-hint{
+    position:absolute;
+    bottom:18px;
+    left:0;right:0;
+    text-align:center;
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--sand-dim);
+    opacity:0.7;
+    transition:opacity .3s;
+  }
+  body.interacted .flip-hint{opacity:0;}
+
+  .face-back{
+    justify-content:flex-start;
+    gap:14px;
+    transform:rotateY(180deg);
+  }
+  .back-heb{
+    font-family:'Frank Ruhl Libre',serif;
+    font-size:1.5rem;
+    color:var(--gold);
+    direction:rtl;
+    margin-top:10px;
+  }
+  .rule{
+    height:1px;
+    background:linear-gradient(90deg, var(--gold-soft), transparent);
+  }
+  .field-label{
+    font-size:0.66rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--teal);
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  .field-value-pron{
+    font-family:'Source Serif 4',serif;
+    font-style:italic;
+    font-size:1.45rem;
+    color:var(--sand);
+    direction:ltr;
+  }
+  .field-value-mean{
+    font-family:'Inter',sans-serif;
+    font-size:1.08rem;
+    color:var(--sand);
+    line-height:1.4;
+    direction:ltr;
+  }
+  .back-fields{ display:flex; flex-direction:column; gap:14px; overflow-y:auto; }
+
+  /* ---------- Controls ---------- */
+  .controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:16px;
+    padding:6px 0 4px;
+  }
+  .ctrl-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:54px;
+    height:54px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.09);
+    background:var(--surface-2);
+    color:var(--sand);
+    cursor:pointer;
+    transition:transform .12s, background .15s;
+  }
+  .ctrl-btn:active{ transform:scale(0.92); }
+  .ctrl-btn.primary{
+    width:62px;height:62px;
+    background:var(--gold);
+    color:var(--bg-0);
+  }
+  .ctrl-btn svg{ width:22px; height:22px; }
+  .ctrl-btn.primary svg{ width:24px; height:24px; }
+  .ctrl-btn:focus-visible, .letter-pill:focus-visible, .star-btn:focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:2px;
+  }
+
+  footer{
+    text-align:center;
+    font-size:0.68rem;
+    color:var(--sand-dim);
+    opacity:0.7;
+    padding:10px 8px 4px;
+  }
+  footer button{
+    background:none;border:none;color:var(--teal);
+    text-decoration:underline;cursor:pointer;font-size:0.68rem;padding:0;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="title-row">
+      <h1>Hebrew Vocabulary</h1>
+      <span class="count-badge" id="countBadge">0 cards</span>
+    </div>
+    <p class="subtitle">The core high-frequency words of the Hebrew Bible &#x2014; tap a card to flip it.</p>
+    <div class="progress-row">
+      <span id="posLabel">1 / 1</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <span id="starCount">&#x2605; 0</span>
+    </div>
+  </header>
+
+  <div id="letterStrip" class="letter-strip"></div>
+  <div id="shuffledNote" class="shuffled-note" style="display:none;">Shuffled &#x2014; tap Shuffle again to reshuffle, or press Reset to study in order.</div>
+
+  <div class="stage">
+    <div class="card-wrap" id="cardWrap">
+      <button class="sound-btn" id="soundBtn" aria-label="Hear pronunciation">&#x1f50a;</button>
+      <button class="star-btn" id="starBtn" aria-pressed="false" aria-label="Mark this word as starred">&#x2606;</button>
+      <div class="card-inner" id="cardInner" role="button" tabindex="0" aria-label="Flashcard, tap or press space to flip">
+        <div class="face face-front">
+          <span class="group-tag" id="groupTagFront"></span>
+          <div class="heb-word" id="hebWord"></div>
+          <div class="flip-hint">Tap to flip</div>
+        </div>
+        <div class="face face-back">
+          <span class="group-tag" id="groupTagBack"></span>
+          <div class="back-heb" id="backHeb"></div>
+          <div class="rule"></div>
+          <div class="back-fields">
+            <div>
+              <div class="field-label">Pronunciation</div>
+              <div class="field-value-pron" id="pronValue"></div>
+            </div>
+            <div>
+              <div class="field-label">Meaning</div>
+              <div class="field-value-mean" id="meanValue"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn" id="prevBtn" aria-label="Previous card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <button class="ctrl-btn" id="shuffleBtn" aria-label="Shuffle deck">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+    </button>
+    <button class="ctrl-btn primary" id="flipBtn" aria-label="Flip card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.1l4 4-4 4"/><path d="M3 12.7V12a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3"/><path d="M7 21.9l-4-4 4-4"/><path d="M21 11.3V12a9 9 0 0 1-9 9 9 9 0 0 1-6-2.3"/></svg>
+    </button>
+    <button class="ctrl-btn" id="nextBtn" aria-label="Next card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+  </div>
+
+  <footer>
+    Progress and starred words save to this device only. <button id="resetBtn">Reset progress</button>
+  </footer>
+</div>
+
+<script>
+const VOCAB = [
+// ALEF
+{h:"\u05d0\u05b8\u05d1",t:"\u02be\u0101b",m:"father",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b8\u05d1\u05b7\u05d3",t:"\u02be\u0101bad",m:"perish; (Hi.) destroy, ruin",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b8\u05d1\u05b8\u05d4",t:"\u02be\u0101b\u0101h",m:"be willing, consent",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b6\u05d1\u05b6\u05df",t:"\u02beeben",m:"stone",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b8\u05d3\u05d5\u05b9\u05df",t:"\u02be\u0101d\u00f4n",m:"master, lord",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b2\u05d3\u05b9\u05e0\u05b8\u05d9",t:"\u02bead\u014dn\u0101y",m:"Lord (divine title)",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b8\u05d3\u05b8\u05dd",t:"\u02be\u0101d\u0101m",m:"man, mankind, humanity",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b2\u05d3\u05b8\u05de\u05b8\u05d4",t:"\u02bead\u0101m\u0101h",m:"ground, soil, land",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b8\u05d4\u05b7\u05d1",t:"\u02be\u0101hab",m:"love",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b9\u05d4\u05b6\u05dc",t:"\u02be\u014dhel",m:"tent",g:"\u05d0 Alef"},
+{h:"\u05d0\u05d5\u05b9",t:"\u02be\u00f4",m:"or",g:"\u05d0 Alef"},
+{h:"\u05d0\u05d5\u05b9\u05e8",t:"\u02be\u00f4r (verb)",m:"shine, give light",g:"\u05d0 Alef"},
+{h:"\u05d0\u05d5\u05b9\u05e8",t:"\u02be\u00f4r",m:"light",g:"\u05d0 Alef"},
+{h:"\u05d0\u05d5\u05b9\u05ea",t:"\u02be\u00f4t",m:"sign",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b8\u05d6",t:"\u02be\u0101z",m:"then, at that time",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b9\u05d6\u05b6\u05df",t:"\u02be\u014dzen",m:"ear",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b8\u05d7",t:"\u02be\u0101\u1e25",m:"brother",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b6\u05d7\u05b8\u05d3",t:"\u02bee\u1e25\u0101d",m:"one",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b8\u05d7\u05d5\u05b9\u05ea",t:"\u02be\u0101\u1e25\u00f4t",m:"sister",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b7\u05d7\u05b5\u05e8",t:"\u02bea\u1e25\u0113r",m:"another, other, different",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b7\u05d7\u05b7\u05e8",t:"\u02bea\u1e25ar",m:"after, behind",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b7\u05d7\u05b2\u05e8\u05b5\u05d9",t:"\u02bea\u1e25ar\u00ea",m:"after (prep.)",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b7\u05d7\u05b2\u05e8\u05b4\u05d9\u05ea",t:"\u02bea\u1e25ar\u00eet",m:"end, future, outcome",g:"\u05d0 Alef"},
+{h:"\u05d0\u05d5\u05b9\u05d9\u05b5\u05d1",t:"\u02be\u00f4y\u0113b",m:"enemy",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b7\u05d9\u05b4\u05dc",t:"\u02beayil",m:"ram",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b7\u05d9\u05b4\u05df",t:"\u02beayin",m:"there is not, nothing",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b4\u05d9\u05e9\u05c1",t:"\u02be\u00ee\u0161",m:"man",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b7\u05da\u05b0",t:"\u02beak",m:"only, surely",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b8\u05db\u05b7\u05dc",t:"\u02be\u0101kal",m:"eat",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b6\u05dc",t:"\u02beel",m:"to, toward",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b7\u05dc",t:"\u02beal",m:"not (with command)",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b5\u05dc",t:"\u02be\u0113l",m:"God, god",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b5\u05dc\u05b6\u05bc\u05d4",t:"\u02be\u0113lleh",m:"these",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b1\u05dc\u05d5\u05b9\u05d4\u05b7",t:"\u02beel\u00f4ah",m:"God",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b1\u05dc\u05b9\u05d4\u05b4\u05d9\u05dd",t:"\u02beel\u014dh\u00eem",m:"God, gods",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b6\u05dc\u05b6\u05e3",t:"\u02beelep",m:"thousand",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b4\u05dd",t:"\u02beim",m:"if",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b5\u05dd",t:"\u02be\u0113m",m:"mother",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b8\u05de\u05b8\u05d4",t:"\u02be\u0101m\u0101h",m:"maidservant",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b7\u05de\u05b8\u05bc\u05d4",t:"\u02beamm\u0101h",m:"cubit, forearm",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b1\u05de\u05d5\u05bc\u05e0\u05b8\u05d4",t:"\u02beem\u00fbn\u0101h",m:"faithfulness, trustworthiness",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b8\u05de\u05b7\u05e8",t:"\u02be\u0101mar",m:"say",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b1\u05de\u05b6\u05ea",t:"\u02beemet",m:"truth, faithfulness",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b2\u05e0\u05b4\u05d9",t:"\u02bean\u00ee",m:"I",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b8\u05e0\u05b9\u05db\u05b4\u05d9",t:"\u02be\u0101n\u014dk\u00ee",m:"I",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b8\u05e1\u05b7\u05e3",t:"\u02be\u0101sap",m:"gather, collect",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b7\u05e3",t:"\u02beap",m:"also, even",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b7\u05e3",t:"\u02beap",m:"nose, anger",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b7\u05e8\u05b0\u05d1\u05b7\u05bc\u05e2",t:"\u02bearba\u02bf",m:"four",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b7\u05e8\u05b0\u05d1\u05b8\u05bc\u05e2\u05b4\u05d9\u05dd",t:"\u02bearb\u0101\u02bf\u00eem",m:"forty",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b2\u05e8\u05d5\u05b9\u05df",t:"\u02bear\u00f4n",m:"chest, ark (of the covenant)",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b6\u05e8\u05b6\u05e5",t:"\u02beere\u1e63",m:"land, earth, territory",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b8\u05e8\u05b7\u05e8",t:"\u02be\u0101rar",m:"curse",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b5\u05e9\u05c1",t:"\u02be\u0113\u0161",m:"fire",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b4\u05e9\u05b8\u05bc\u05c1\u05d4",t:"\u02bei\u0161\u0161\u0101h",m:"woman, wife",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b2\u05e9\u05b6\u05c1\u05e8",t:"\u02bea\u0161er",m:"who, which, that (relative)",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b5\u05ea",t:"\u02be\u0113t",m:"with, together with",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b6\u05ea",t:"\u02beet",m:"(marks the direct object)",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b7\u05ea\u05b8\u05bc\u05d4",t:"\u02beatt\u0101h",m:"you (m.s.)",g:"\u05d0 Alef"},
+{h:"\u05d0\u05b7\u05ea\u05b6\u05bc\u05dd",t:"\u02beattem",m:"you (m.pl.)",g:"\u05d0 Alef"},
+// BET
+{h:"\u05d1\u05b0\u05bc",t:"be",m:"in, at, by, with",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b6\u05bc\u05d2\u05b6\u05d3",t:"beged",m:"garment, covering",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b7\u05bc\u05d3 / \u05dc\u05b0\u05d1\u05b7\u05d3",t:"bad / lebad",m:"part; alone, only",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b0\u05bc\u05d4\u05b5\u05de\u05b8\u05d4",t:"beh\u0113m\u0101h",m:"cattle, animal, beast",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b8\u05bc\u05d0",t:"b\u0101\u02be (root \u05d1\u05d5\u05d0)",m:"come, enter; (Hi.) bring",g:"\u05d1 Bet"},
+{h:"\u05d1\u05bc\u05d5\u05b9\u05e8",t:"b\u00f4r",m:"cistern, pit",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b8\u05bc\u05d7\u05b7\u05e8",t:"b\u0101\u1e25ar",m:"choose, elect",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b8\u05bc\u05d8\u05b7\u05d7",t:"b\u0101\u1e6da\u1e25",m:"trust, rely on",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b4\u05bc\u05d9\u05df",t:"b\u00een (root)",m:"understand; (Hi.) explain",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b5\u05bc\u05d9\u05df",t:"b\u00ean",m:"between",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b7\u05bc\u05d9\u05b4\u05ea",t:"bayit",m:"house",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b8\u05bc\u05db\u05b8\u05d4",t:"b\u0101k\u0101h",m:"weep",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b0\u05bc\u05db\u05d5\u05b9\u05e8",t:"bek\u00f4r",m:"firstborn",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b0\u05bc\u05dc\u05b4\u05d9 / \u05d1\u05b4\u05bc\u05dc\u05b0\u05ea\u05b4\u05bc\u05d9",t:"bel\u00ee / bilt\u00ee",m:"without",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b8\u05bc\u05de\u05b8\u05d4",t:"b\u0101m\u0101h",m:"high place, hill (place of worship)",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b5\u05bc\u05df",t:"b\u0113n",m:"son",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b8\u05bc\u05e0\u05b8\u05d4",t:"b\u0101n\u0101h",m:"build",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b7\u05bc\u05e2\u05b7\u05d3",t:"ba\u02bfad",m:"for, on behalf of",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b8\u05bc\u05e7\u05b8\u05e8",t:"b\u0101q\u0101r",m:"cattle, herd",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b9\u05bc\u05e7\u05b6\u05e8",t:"b\u014dqer",m:"morning",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b4\u05bc\u05e7\u05b5\u05bc\u05e9\u05c1",t:"biqq\u0113\u0161",m:"seek",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b8\u05bc\u05e8\u05b8\u05d0",t:"b\u0101r\u0101\u02be",m:"create",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b0\u05bc\u05e8\u05b4\u05d9\u05ea",t:"ber\u00eet",m:"covenant",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b5\u05bc\u05e8\u05b7\u05da\u05b0",t:"b\u0113rak",m:"(Pi.) bless",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b0\u05bc\u05e8\u05b8\u05db\u05b8\u05d4",t:"ber\u0101k\u0101h",m:"blessing",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b8\u05bc\u05e9\u05b8\u05c2\u05e8",t:"b\u0101\u015b\u0101r",m:"flesh",g:"\u05d1 Bet"},
+{h:"\u05d1\u05b7\u05bc\u05ea",t:"bat",m:"daughter",g:"\u05d1 Bet"},
+// GIMEL
+{h:"\u05d2\u05b8\u05bc\u05d0\u05b7\u05dc",t:"g\u0101\u02beal",m:"redeem",g:"\u05d2 Gimel"},
+{h:"\u05d2\u05b8\u05bc\u05d1\u05b7\u05d4\u05bc",t:"g\u0101bah",m:"be high, exalted",g:"\u05d2 Gimel"},
+{h:"\u05d2\u05b0\u05bc\u05d1\u05d5\u05bc\u05dc",t:"geb\u00fbl",m:"border, territory",g:"\u05d2 Gimel"},
+{h:"\u05d2\u05b4\u05bc\u05d1\u05bc\u05d5\u05b9\u05e8",t:"gibb\u00f4r",m:"hero, mighty warrior",g:"\u05d2 Gimel"},
+{h:"\u05d2\u05b8\u05bc\u05d3\u05d5\u05b9\u05dc",t:"g\u0101d\u00f4l",m:"great, large",g:"\u05d2 Gimel"},
+{h:"\u05d2\u05b8\u05bc\u05d3\u05b7\u05dc",t:"g\u0101dal",m:"be, become great",g:"\u05d2 Gimel"},
+{h:"\u05d2\u05bc\u05d5\u05b9\u05d9",t:"g\u00f4y",m:"nation, people",g:"\u05d2 Gimel"},
+{h:"\u05d2\u05b7\u05bc\u05d9\u05b0\u05d0",t:"gay\u02be",m:"valley",g:"\u05d2 Gimel"},
+{h:"\u05d2\u05b7\u05bc\u05dd",t:"gam",m:"also, even",g:"\u05d2 Gimel"},
+{h:"\u05d2\u05b5\u05bc\u05e8",t:"g\u0113r",m:"sojourner, resident alien",g:"\u05d2 Gimel"},
+{h:"\u05d2\u05b5\u05bc\u05e8\u05b7\u05e9\u05c1",t:"g\u0113ra\u0161",m:"drive out",g:"\u05d2 Gimel"},
+// DALET
+{h:"\u05d3\u05b8\u05bc\u05d1\u05b7\u05e7",t:"d\u0101baq",m:"cling, cleave to",g:"\u05d3 Dalet"},
+{h:"\u05d3\u05b4\u05bc\u05d1\u05b5\u05bc\u05e8",t:"dibb\u0113r",m:"(Pi.) speak",g:"\u05d3 Dalet"},
+{h:"\u05d3\u05b8\u05bc\u05d1\u05b8\u05e8",t:"d\u0101b\u0101r",m:"word, thing, matter",g:"\u05d3 Dalet"},
+{h:"\u05d3\u05b0\u05bc\u05d1\u05b7\u05e9\u05c1",t:"deba\u0161",m:"honey",g:"\u05d3 Dalet"},
+{h:"\u05d3\u05bc\u05d5\u05b9\u05e8",t:"d\u00f4r",m:"generation",g:"\u05d3 Dalet"},
+{h:"\u05d3\u05b8\u05bc\u05dd",t:"d\u0101m",m:"blood",g:"\u05d3 Dalet"},
+{h:"\u05d3\u05b6\u05bc\u05e8\u05b6\u05da\u05b0",t:"derek",m:"way, road, manner",g:"\u05d3 Dalet"},
+{h:"\u05d3\u05b8\u05bc\u05e8\u05b7\u05e9\u05c1",t:"d\u0101ra\u0161",m:"seek, inquire",g:"\u05d3 Dalet"},
+// HE
+{h:"\u05d4\u05b7",t:"ha-",m:"the (definite article)",g:"\u05d4 He"},
+{h:"\u05d4\u05b7",t:"ha-",m:"(interrogative particle)",g:"\u05d4 He"},
+{h:"\u05d4\u05d5\u05bc\u05d0",t:"h\u00fb\u02be",m:"he",g:"\u05d4 He"},
+{h:"\u05d4\u05b4\u05d9\u05d0",t:"h\u00ee\u02be",m:"she",g:"\u05d4 He"},
+{h:"\u05d4\u05b8\u05d9\u05b8\u05d4",t:"h\u0101y\u0101h",m:"be, happen, become",g:"\u05d4 He"},
+{h:"\u05d4\u05b5\u05d9\u05db\u05b8\u05dc",t:"h\u00eak\u0101l",m:"palace, temple",g:"\u05d4 He"},
+{h:"\u05d4\u05b8\u05dc\u05b7\u05da\u05b0",t:"h\u0101lak",m:"go, walk",g:"\u05d4 He"},
+{h:"\u05d4\u05b4\u05dc\u05b5\u05bc\u05dc",t:"hill\u0113l",m:"(Pi.) praise",g:"\u05d4 He"},
+{h:"\u05d4\u05b5\u05dd / \u05d4\u05b5\u05de\u05b8\u05bc\u05d4",t:"h\u0113m / h\u0113mm\u0101h",m:"they",g:"\u05d4 He"},
+{h:"\u05d4\u05b5\u05df / \u05d4\u05b4\u05e0\u05b5\u05bc\u05d4",t:"h\u0113n / hinn\u0113h",m:"behold!",g:"\u05d4 He"},
+{h:"\u05d4\u05b7\u05e8",t:"har",m:"mountain, hill",g:"\u05d4 He"},
+{h:"\u05d4\u05b8\u05e8\u05b7\u05d2",t:"h\u0101rag",m:"kill",g:"\u05d4 He"},
+{h:"\u05d4\u05b8\u05e8\u05b8\u05d4",t:"h\u0101r\u0101h",m:"be, become pregnant",g:"\u05d4 He"},
+// VAV
+{h:"\u05d5\u05b0",t:"we-",m:"and",g:"\u05d5 Vav"},
+// ZAYIN
+{h:"\u05d6\u05b9\u05d0\u05ea",t:"z\u014d\u02bet",m:"this (f.s.)",g:"\u05d6 Zayin"},
+{h:"\u05d6\u05b8\u05d1\u05b7\u05d7",t:"z\u0101ba\u1e25",m:"sacrifice (verb)",g:"\u05d6 Zayin"},
+{h:"\u05d6\u05b6\u05d1\u05b7\u05d7",t:"zeba\u1e25",m:"sacrifice (noun)",g:"\u05d6 Zayin"},
+{h:"\u05d6\u05b6\u05d4",t:"zeh",m:"this (m.s.)",g:"\u05d6 Zayin"},
+{h:"\u05d6\u05b8\u05d4\u05b8\u05d1",t:"z\u0101h\u0101b",m:"gold",g:"\u05d6 Zayin"},
+{h:"\u05d6\u05b8\u05db\u05b7\u05e8",t:"z\u0101kar",m:"remember",g:"\u05d6 Zayin"},
+{h:"\u05d6\u05b8\u05e0\u05b8\u05d4",t:"z\u0101n\u0101h",m:"be unfaithful, commit harlotry",g:"\u05d6 Zayin"},
+{h:"\u05e6\u05b8\u05e2\u05b7\u05e7",t:"\u1e63\u0101\u02bfaq",m:"cry out, call for help",g:"\u05d6 Zayin"},
+{h:"\u05d6\u05b8\u05e7\u05b5\u05df",t:"z\u0101q\u0113n",m:"be old; old, elder",g:"\u05d6 Zayin"},
+{h:"\u05d6\u05b6\u05e8\u05b7\u05e2",t:"zera\u02bf",m:"seed, offspring, descendants",g:"\u05d6 Zayin"},
+// HET
+{h:"\u05d7\u05b7\u05d2",t:"\u1e25ag",m:"feast, festival",g:"\u05d7 Het"},
+{h:"\u05d7\u05b8\u05d3\u05b8\u05e9\u05c1",t:"\u1e25\u0101d\u0101\u0161",m:"new",g:"\u05d7 Het"},
+{h:"\u05d7\u05b9\u05d3\u05b6\u05e9\u05c1",t:"\u1e25\u014dde\u0161",m:"month, new moon",g:"\u05d7 Het"},
+{h:"\u05d4\u05b4\u05e9\u05b0\u05c1\u05ea\u05b7\u05bc\u05d7\u05b2\u05d5\u05b8\u05d4",t:"hi\u0161ta\u1e25aw\u0101h",m:"bow down, worship",g:"\u05d7 Het"},
+{h:"\u05d7\u05d5\u05b9\u05de\u05b8\u05d4",t:"\u1e25\u00f4m\u0101h",m:"wall",g:"\u05d7 Het"},
+{h:"\u05d7\u05d5\u05bc\u05e5",t:"\u1e25\u00fb\u1e63",m:"outside, street",g:"\u05d7 Het"},
+{h:"\u05d7\u05b8\u05d6\u05b8\u05d4",t:"\u1e25\u0101z\u0101h",m:"see, behold",g:"\u05d7 Het"},
+{h:"\u05d7\u05b8\u05d6\u05b7\u05e7",t:"\u1e25\u0101zaq",m:"be, grow strong; (Hi.) seize",g:"\u05d7 Het"},
+{h:"\u05d7\u05b8\u05d6\u05b8\u05e7",t:"\u1e25\u0101z\u0101q",m:"strong, firm",g:"\u05d7 Het"},
+{h:"\u05d7\u05b8\u05d8\u05b8\u05d0",t:"\u1e25\u0101\u1e6d\u0101\u02be",m:"sin, miss, offend",g:"\u05d7 Het"},
+{h:"\u05d7\u05b7\u05d8\u05b8\u05bc\u05d0\u05ea / \u05d7\u05b5\u05d8\u05b0\u05d0",t:"\u1e25a\u1e6d\u1e6d\u0101\u02bet / \u1e25\u0113\u1e6d\u02be",m:"sin, offense",g:"\u05d7 Het"},
+{h:"\u05d7\u05b7\u05d9",t:"\u1e25ay",m:"alive, living",g:"\u05d7 Het"},
+{h:"\u05d7\u05b8\u05d9\u05b8\u05d4",t:"\u1e25\u0101y\u0101h",m:"live, be alive",g:"\u05d7 Het"},
+{h:"\u05d7\u05b7\u05d9\u05b4\u05bc\u05d9\u05dd",t:"\u1e25ayy\u00eem",m:"life",g:"\u05d7 Het"},
+{h:"\u05d7\u05b7\u05d9\u05b4\u05dc",t:"\u1e25ayil",m:"strength, army, wealth",g:"\u05d7 Het"},
+{h:"\u05d7\u05b8\u05db\u05b7\u05dd",t:"\u1e25\u0101kam",m:"be, become wise",g:"\u05d7 Het"},
+{h:"\u05d7\u05b8\u05db\u05b8\u05dd",t:"\u1e25\u0101k\u0101m",m:"wise",g:"\u05d7 Het"},
+{h:"\u05d7\u05b8\u05db\u05b0\u05de\u05b8\u05d4",t:"\u1e25okm\u0101h",m:"wisdom",g:"\u05d7 Het"},
+{h:"\u05d7\u05b2\u05dc\u05d5\u05b9\u05dd",t:"\u1e25al\u00f4m",m:"dream (noun)",g:"\u05d7 Het"},
+{h:"\u05d7\u05b8\u05dc\u05b7\u05dd",t:"\u1e25\u0101lam",m:"dream (verb)",g:"\u05d7 Het"},
+{h:"\u05d7\u05b5\u05de\u05b8\u05d4",t:"\u1e25\u0113m\u0101h",m:"rage, wrath, heat",g:"\u05d7 Het"},
+{h:"\u05d7\u05b2\u05de\u05b4\u05e9\u05b8\u05bc\u05c1\u05d4",t:"\u1e25ami\u0161\u0161\u0101h",m:"five",g:"\u05d7 Het"},
+{h:"\u05d7\u05b2\u05de\u05b4\u05e9\u05b4\u05bc\u05c1\u05d9\u05dd",t:"\u1e25ami\u0161\u0161\u00eem",m:"fifty",g:"\u05d7 Het"},
+{h:"\u05d7\u05b5\u05df",t:"\u1e25\u0113n",m:"favor, grace",g:"\u05d7 Het"},
+{h:"\u05d7\u05b8\u05e0\u05b8\u05d4",t:"\u1e25\u0101n\u0101h",m:"encamp",g:"\u05d7 Het"},
+{h:"\u05d7\u05b8\u05e0\u05b7\u05df",t:"\u1e25\u0101nan",m:"be gracious to, favor",g:"\u05d7 Het"},
+{h:"\u05d7\u05b6\u05e1\u05b6\u05d3",t:"\u1e25esed",m:"kindness, loyal love",g:"\u05d7 Het"},
+{h:"\u05d7\u05b8\u05e4\u05b5\u05e5",t:"\u1e25\u0101p\u0113\u1e63",m:"delight in, take pleasure in",g:"\u05d7 Het"},
+{h:"\u05d7\u05b2\u05e6\u05b4\u05d9",t:"\u1e25a\u1e63\u00ee",m:"half",g:"\u05d7 Het"},
+{h:"\u05d7\u05b8\u05e6\u05b5\u05e8",t:"\u1e25\u0101\u1e63\u0113r",m:"court, courtyard",g:"\u05d7 Het"},
+{h:"\u05d7\u05b9\u05e7 / \u05d7\u05bb\u05e7\u05b8\u05bc\u05d4",t:"\u1e25\u014dq / \u1e25uqq\u0101h",m:"statute, regulation, decree",g:"\u05d7 Het"},
+{h:"\u05d7\u05b6\u05e8\u05b6\u05d1",t:"\u1e25ereb",m:"sword",g:"\u05d7 Het"},
+{h:"\u05d7\u05b8\u05e8\u05b7\u05e9\u05c1",t:"\u1e25\u0101ra\u0161",m:"plow",g:"\u05d7 Het"},
+{h:"\u05d7\u05b8\u05e8\u05b7\u05e9\u05c1",t:"\u1e25\u0101ra\u0161",m:"be deaf; be silent",g:"\u05d7 Het"},
+// TET
+{h:"\u05d8\u05d5\u05b9\u05d1",t:"\u1e6d\u00f4b / y\u0101\u1e6dab",m:"good; be good, pleasing",g:"\u05d8 Tet"},
+{h:"\u05d8\u05d5\u05b9\u05d1",t:"\u1e6d\u00f4b",m:"good",g:"\u05d8 Tet"},
+{h:"\u05d9\u05b0\u05d0\u05d5\u05b9\u05e8",t:"ye\u02be\u00f4r",m:"river (esp. the Nile)",g:"\u05d9 Yod"},
+// YOD
+{h:"\u05d9\u05b8\u05d1\u05b5\u05e9\u05c1",t:"y\u0101b\u0113\u0161",m:"be dry, dry up, wither",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05d3",t:"y\u0101d",m:"hand, power",g:"\u05d9 Yod"},
+{h:"\u05d4\u05d5\u05b9\u05d3\u05b8\u05d4",t:"h\u00f4d\u0101h",m:"(Hi.) praise, give thanks",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05d3\u05b7\u05e2",t:"y\u0101da\u02bf",m:"know",g:"\u05d9 Yod"},
+{h:"\u05d9\u05d5\u05b9\u05dd",t:"y\u00f4m",m:"day",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b7\u05d9\u05b4\u05df",t:"yayin",m:"wine",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05db\u05b9\u05dc",t:"y\u0101k\u014dl",m:"be able",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05dc\u05b7\u05d3",t:"y\u0101lad",m:"bear, give birth; (Hi.) father",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b6\u05dc\u05b6\u05d3",t:"yeled",m:"child, boy",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05dd",t:"y\u0101m",m:"sea",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05de\u05b4\u05d9\u05df",t:"y\u0101m\u00een",m:"right hand, south",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05e1\u05b7\u05e3",t:"y\u0101sap",m:"add, continue",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05e2\u05b7\u05e5",t:"y\u0101\u02bfa\u1e63",m:"advise, counsel",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05e6\u05b8\u05d0",t:"y\u0101\u1e63\u0101\u02be",m:"go out, come forth",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05e6\u05b7\u05e7",t:"y\u0101\u1e63aq",m:"pour out",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05e6\u05b7\u05e8",t:"y\u0101\u1e63ar",m:"form, shape, fashion",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05e8\u05b5\u05d0",t:"y\u0101r\u0113\u02be",m:"fear",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b4\u05e8\u05b0\u05d0\u05b8\u05d4",t:"yir\u02be\u0101h",m:"fear, reverence",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05e8\u05b7\u05d3",t:"y\u0101rad",m:"go down, descend",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05e8\u05b7\u05e9\u05c1",t:"y\u0101ra\u0161",m:"take possession of, inherit",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b5\u05e9\u05c1",t:"y\u0113\u0161",m:"there is, there are",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05e9\u05b7\u05c1\u05d1",t:"y\u0101\u0161ab",m:"sit, dwell",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b0\u05e9\u05c1\u05d5\u05bc\u05e2\u05b8\u05d4",t:"ye\u0161\u00fb\u02bf\u0101h",m:"salvation, deliverance",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05e9\u05b7\u05c1\u05e2",t:"y\u0101\u0161a\u02bf",m:"(Hi.) save, deliver",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05e9\u05b8\u05c1\u05e8",t:"y\u0101\u0161\u0101r",m:"straight, upright",g:"\u05d9 Yod"},
+{h:"\u05d9\u05b8\u05ea\u05b7\u05e8",t:"y\u0101tar",m:"remain, be left over",g:"\u05d9 Yod"},
+// KAF
+{h:"\u05db\u05b0\u05bc",t:"ke-",m:"as, like, according to",g:"\u05db Kaf"},
+{h:"\u05db\u05b8\u05bc\u05d1\u05b5\u05d3",t:"k\u0101b\u0113d",m:"be heavy; (Pi.) honor",g:"\u05db Kaf"},
+{h:"\u05db\u05b8\u05bc\u05d1\u05d5\u05b9\u05d3",t:"k\u0101b\u00f4d",m:"glory, honor",g:"\u05db Kaf"},
+{h:"\u05db\u05b6\u05bc\u05d1\u05b6\u05e9\u05c2",t:"kebe\u015b",m:"lamb",g:"\u05db Kaf"},
+{h:"\u05db\u05b9\u05bc\u05d4",t:"k\u014dh",m:"thus, here",g:"\u05db Kaf"},
+{h:"\u05db\u05b9\u05bc\u05d4\u05b5\u05df",t:"k\u014dh\u0113n",m:"priest",g:"\u05db Kaf"},
+{h:"\u05db\u05bc\u05d5\u05bc\u05df",t:"k\u00fbn (root)",m:"be firm, established; (Hi.) prepare",g:"\u05db Kaf"},
+{h:"\u05db\u05b9\u05bc\u05d7\u05b7",t:"k\u014da\u1e25",m:"strength, power",g:"\u05db Kaf"},
+{h:"\u05db\u05b4\u05bc\u05d9",t:"k\u00ee",m:"because, that, for, when",g:"\u05db Kaf"},
+{h:"\u05db\u05b9\u05bc\u05dc / \u05db\u05b8\u05bc\u05dc",t:"k\u014dl / kol",m:"all, every, the whole",g:"\u05db Kaf"},
+{h:"\u05db\u05b8\u05bc\u05dc\u05b8\u05d4",t:"k\u0101l\u0101h",m:"be finished, complete; (Pi.) finish",g:"\u05db Kaf"},
+{h:"\u05db\u05b0\u05bc\u05dc\u05b4\u05d9",t:"kel\u00ee",m:"vessel, utensil, weapon",g:"\u05db Kaf"},
+{h:"\u05db\u05b5\u05bc\u05df",t:"k\u0113n",m:"thus, so",g:"\u05db Kaf"},
+{h:"\u05db\u05b8\u05bc\u05e0\u05b8\u05e3",t:"k\u0101n\u0101p",m:"wing",g:"\u05db Kaf"},
+{h:"\u05db\u05b4\u05bc\u05e1\u05b5\u05bc\u05d0",t:"kiss\u0113\u02be",m:"throne, seat",g:"\u05db Kaf"},
+{h:"\u05db\u05b4\u05bc\u05e1\u05b8\u05bc\u05d4",t:"kiss\u0101h",m:"(Pi.) cover",g:"\u05db Kaf"},
+{h:"\u05db\u05b6\u05bc\u05e1\u05b6\u05e3",t:"kesep",m:"silver, money",g:"\u05db Kaf"},
+{h:"\u05db\u05b7\u05bc\u05e3",t:"kap",m:"palm, flat of the hand",g:"\u05db Kaf"},
+{h:"\u05db\u05b4\u05bc\u05e4\u05b5\u05bc\u05e8",t:"kipp\u0113r",m:"(Pi.) make atonement",g:"\u05db Kaf"},
+{h:"\u05db\u05b8\u05bc\u05e8\u05b7\u05ea",t:"k\u0101rat",m:"cut, cut off; make (a covenant)",g:"\u05db Kaf"},
+{h:"\u05db\u05b8\u05bc\u05ea\u05b7\u05d1",t:"k\u0101tab",m:"write",g:"\u05db Kaf"},
+// LAMED
+{h:"\u05dc\u05b0",t:"le-",m:"to, for",g:"\u05dc Lamed"},
+{h:"\u05dc\u05b9\u05d0",t:"l\u014d\u02be",m:"not",g:"\u05dc Lamed"},
+{h:"\u05dc\u05b5\u05d1 / \u05dc\u05b5\u05d1\u05b8\u05d1",t:"l\u0113b / l\u0113b\u0101b",m:"heart, mind",g:"\u05dc Lamed"},
+{h:"\u05dc\u05b8\u05d7\u05b7\u05dd",t:"l\u0101\u1e25am",m:"(Ni.) fight, do battle",g:"\u05dc Lamed"},
+{h:"\u05dc\u05b6\u05d7\u05b6\u05dd",t:"le\u1e25em",m:"bread, food",g:"\u05dc Lamed"},
+{h:"\u05dc\u05b7\u05d9\u05b0\u05dc\u05b8\u05d4",t:"layl\u0101h",m:"night",g:"\u05dc Lamed"},
+{h:"\u05dc\u05b8\u05db\u05b7\u05d3",t:"l\u0101kad",m:"capture, seize",g:"\u05dc Lamed"},
+{h:"\u05dc\u05b8\u05de\u05b7\u05d3",t:"l\u0101mad",m:"learn",g:"\u05dc Lamed"},
+{h:"\u05dc\u05b0\u05de\u05b7\u05e2\u05b7\u05df",t:"lema\u02bfan",m:"for the sake of, in order that",g:"\u05dc Lamed"},
+{h:"\u05dc\u05b8\u05e7\u05b7\u05d7",t:"l\u0101qa\u1e25",m:"take",g:"\u05dc Lamed"},
+{h:"\u05dc\u05b8\u05e9\u05c1\u05d5\u05b9\u05df",t:"l\u0101\u0161\u00f4n",m:"tongue, language",g:"\u05dc Lamed"},
+// MEM
+{h:"\u05de\u05b0\u05d0\u05b9\u05d3",t:"me\u02be\u014dd",m:"very, exceedingly",g:"\u05de Mem"},
+{h:"\u05de\u05b5\u05d0\u05b8\u05d4",t:"m\u0113\u02be\u0101h",m:"hundred",g:"\u05de Mem"},
+{h:"\u05de\u05b8\u05d0\u05b7\u05e1",t:"m\u0101\u02beas",m:"reject, despise",g:"\u05de Mem"},
+{h:"\u05de\u05b8\u05d2\u05b5\u05df",t:"m\u0101g\u0113n",m:"shield",g:"\u05de Mem"},
+{h:"\u05de\u05b4\u05d2\u05b0\u05e8\u05b8\u05e9\u05c1",t:"migr\u0101\u0161",m:"pasture-ground",g:"\u05de Mem"},
+{h:"\u05de\u05b4\u05d3\u05b0\u05d1\u05b8\u05bc\u05e8",t:"midb\u0101r",m:"wilderness, desert",g:"\u05de Mem"},
+{h:"\u05de\u05b8\u05d4",t:"m\u0101h",m:"what?",g:"\u05de Mem"},
+{h:"\u05de\u05d5\u05b9\u05e2\u05b5\u05d3",t:"m\u00f4\u02bf\u0113d",m:"appointed time, place",g:"\u05de Mem"},
+{h:"\u05de\u05d5\u05bc\u05ea",t:"m\u00fbt (root)",m:"die; (Hi.) kill",g:"\u05de Mem"},
+{h:"\u05de\u05b8\u05d5\u05b6\u05ea",t:"m\u0101wet",m:"death",g:"\u05de Mem"},
+{h:"\u05de\u05b4\u05d6\u05b0\u05d1\u05b5\u05bc\u05d7\u05b7",t:"mizb\u0113a\u1e25",m:"altar",g:"\u05de Mem"},
+{h:"\u05de\u05b4\u05d6\u05b0\u05de\u05d5\u05b9\u05e8",t:"mizm\u00f4r",m:"psalm, song",g:"\u05de Mem"},
+{h:"\u05de\u05b7\u05d7\u05b2\u05e0\u05b6\u05d4",t:"ma\u1e25aneh",m:"camp, encampment",g:"\u05de Mem"},
+{h:"\u05de\u05b7\u05d8\u05b6\u05bc\u05d4",t:"ma\u1e6d\u1e6deh",m:"staff, rod, tribe",g:"\u05de Mem"},
+{h:"\u05de\u05b4\u05d9",t:"m\u00ee",m:"who?",g:"\u05de Mem"},
+{h:"\u05de\u05b7\u05d9\u05b4\u05dd",t:"mayim",m:"water, waters",g:"\u05de Mem"},
+{h:"\u05de\u05b8\u05db\u05b7\u05e8",t:"m\u0101kar",m:"sell",g:"\u05de Mem"},
+{h:"\u05de\u05b8\u05dc\u05b5\u05d0",t:"m\u0101l\u0113\u02be",m:"be full, be fulfilled",g:"\u05de Mem"},
+{h:"\u05de\u05b7\u05dc\u05b0\u05d0\u05b8\u05da\u05b0",t:"mal\u02be\u0101k",m:"messenger, angel",g:"\u05de Mem"},
+{h:"\u05de\u05b0\u05dc\u05b8\u05d0\u05db\u05b8\u05d4",t:"mel\u0101\u02bek\u0101h",m:"work, labor, occupation",g:"\u05de Mem"},
+{h:"\u05de\u05b4\u05dc\u05b0\u05d7\u05b8\u05de\u05b8\u05d4",t:"mil\u1e25\u0101m\u0101h",m:"war, battle",g:"\u05de Mem"},
+{h:"\u05e0\u05b4\u05de\u05b0\u05dc\u05b7\u05d8",t:"nimla\u1e6d",m:"escape, be delivered",g:"\u05de Mem"},
+{h:"\u05de\u05b8\u05dc\u05b7\u05da\u05b0",t:"m\u0101lak",m:"be king, reign",g:"\u05de Mem"},
+{h:"\u05de\u05b6\u05dc\u05b6\u05da\u05b0",t:"melek",m:"king",g:"\u05de Mem"},
+{h:"\u05de\u05b7\u05dc\u05b0\u05db\u05d5\u05bc\u05ea",t:"malk\u00fbt",m:"royal power, kingdom, reign",g:"\u05de Mem"},
+{h:"\u05de\u05b7\u05de\u05b0\u05dc\u05b8\u05db\u05b8\u05d4",t:"maml\u0101k\u0101h",m:"kingdom, dominion",g:"\u05de Mem"},
+{h:"\u05de\u05b4\u05df",t:"min",m:"from, out of",g:"\u05de Mem"},
+{h:"\u05de\u05b4\u05e0\u05b0\u05d7\u05b8\u05d4",t:"min\u1e25\u0101h",m:"gift, tribute, offering",g:"\u05de Mem"},
+{h:"\u05de\u05b4\u05e1\u05b0\u05e4\u05b8\u05bc\u05e8",t:"misp\u0101r",m:"number",g:"\u05de Mem"},
+{h:"\u05de\u05b0\u05e2\u05b7\u05d8",t:"me\u02bfa\u1e6d",m:"a little, few",g:"\u05de Mem"},
+{h:"\u05de\u05b7\u05e2\u05b7\u05dc",t:"ma\u02bfal",m:"upward, above",g:"\u05de Mem"},
+{h:"\u05de\u05b7\u05e2\u05b7\u05df",t:"ma\u02bfan",m:"for the sake of, in order that",g:"\u05de Mem"},
+{h:"\u05de\u05b7\u05e2\u05b2\u05e9\u05b6\u05c2\u05d4",t:"ma\u02bfaseh",m:"deed, work",g:"\u05de Mem"},
+{h:"\u05de\u05b8\u05e6\u05b8\u05d0",t:"m\u0101\u1e63\u0101\u02be",m:"find",g:"\u05de Mem"},
+{h:"\u05de\u05b7\u05e6\u05b8\u05bc\u05d4",t:"ma\u1e63\u1e63\u0101h",m:"unleavened bread",g:"\u05de Mem"},
+{h:"\u05de\u05b4\u05e6\u05b0\u05d5\u05b8\u05d4",t:"mi\u1e63w\u0101h",m:"commandment",g:"\u05de Mem"},
+{h:"\u05de\u05b8\u05e7\u05d5\u05b9\u05dd",t:"m\u0101q\u00f4m",m:"place",g:"\u05de Mem"},
+{h:"\u05de\u05b7\u05e8\u05b0\u05d0\u05b6\u05d4",t:"mar\u02beeh",m:"appearance, sight",g:"\u05de Mem"},
+{h:"\u05de\u05b7\u05e9\u05b8\u05bc\u05c2\u05d0",t:"ma\u015b\u015b\u0101\u02be",m:"burden, utterance",g:"\u05de Mem"},
+{h:"\u05de\u05b8\u05e9\u05b7\u05c1\u05d7",t:"m\u0101\u0161a\u1e25",m:"anoint",g:"\u05de Mem"},
+{h:"\u05de\u05b8\u05e9\u05b4\u05c1\u05d9\u05d7\u05b7",t:"m\u0101\u0161\u00eea\u1e25",m:"anointed one",g:"\u05de Mem"},
+{h:"\u05de\u05b4\u05e9\u05b0\u05c1\u05db\u05b8\u05bc\u05df",t:"mi\u0161k\u0101n",m:"dwelling place, tabernacle",g:"\u05de Mem"},
+{h:"\u05de\u05b8\u05e9\u05b7\u05c1\u05dc",t:"m\u0101\u0161al",m:"rule, govern",g:"\u05de Mem"},
+{h:"\u05de\u05b8\u05e9\u05b8\u05c1\u05dc",t:"m\u0101\u0161\u0101l",m:"proverb, saying",g:"\u05de Mem"},
+{h:"\u05de\u05b4\u05e9\u05b0\u05c1\u05e4\u05b8\u05bc\u05d7\u05b8\u05d4",t:"mi\u0161p\u0101\u1e25\u0101h",m:"clan, family",g:"\u05de Mem"},
+{h:"\u05de\u05b4\u05e9\u05b0\u05c1\u05e4\u05b8\u05bc\u05d8",t:"mi\u0161p\u0101\u1e6d",m:"judgment, justice",g:"\u05de Mem"},
+// NUN
+{h:"\u05e0\u05b8\u05d0",t:"n\u0101\u02be",m:"please, now (entreaty)",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b0\u05d0\u05bb\u05dd",t:"ne\u02beum",m:"utterance, declaration",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b8\u05d0\u05b7\u05e3",t:"n\u0101\u02beap",m:"commit adultery",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b8\u05d1\u05b4\u05d9\u05d0",t:"n\u0101b\u00ee\u02be",m:"prophet",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b6\u05d2\u05b6\u05d1",t:"negeb",m:"south, the South country",g:"\u05e0 Nun"},
+{h:"\u05d4\u05b4\u05d2\u05b4\u05bc\u05d9\u05d3",t:"higg\u00eed",m:"(Hi.) tell, declare",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b6\u05d2\u05b6\u05d3",t:"neged",m:"in front of, before",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b8\u05d2\u05b7\u05e2",t:"n\u0101ga\u02bf",m:"touch, strike",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b4\u05d2\u05b7\u05bc\u05e9\u05c1",t:"nigga\u0161",m:"draw near, approach",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b8\u05d3\u05b7\u05e8",t:"n\u0101dar",m:"vow",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b8\u05d4\u05b8\u05e8",t:"n\u0101h\u0101r",m:"river",g:"\u05e0 Nun"},
+{h:"\u05e0\u05d5\u05bc\u05d7\u05b7",t:"n\u00fba\u1e25 (root)",m:"rest",g:"\u05e0 Nun"},
+{h:"\u05e0\u05d5\u05bc\u05e1",t:"n\u00fbs (root)",m:"flee",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b7\u05d7\u05b7\u05dc",t:"na\u1e25al",m:"wadi, stream, torrent",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b7\u05d7\u05b2\u05dc\u05b8\u05d4",t:"na\u1e25al\u0101h",m:"inheritance, hereditary property",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b7\u05d7\u05b0\u05e0\u05d5\u05bc",t:"na\u1e25n\u00fb",m:"we",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b0\u05d7\u05b9\u05e9\u05b6\u05c1\u05ea",t:"ne\u1e25\u014d\u0161et",m:"copper, bronze",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b8\u05d8\u05b8\u05d4",t:"n\u0101\u1e6d\u0101h",m:"stretch out, incline",g:"\u05e0 Nun"},
+{h:"\u05d4\u05b4\u05db\u05b8\u05bc\u05d4",t:"hikk\u0101h",m:"(Hi.) strike, smite",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b4\u05e1\u05b8\u05bc\u05d4",t:"niss\u0101h",m:"(Pi.) test, try",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b8\u05e1\u05b7\u05e2",t:"n\u0101sa\u02bf",m:"set out, journey",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b7\u05e2\u05b7\u05e8",t:"na\u02bfar",m:"young man, servant",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b7\u05e2\u05b2\u05e8\u05b8\u05d4",t:"na\u02bfar\u0101h",m:"young woman, maidservant",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b8\u05e4\u05b7\u05dc",t:"n\u0101pal",m:"fall",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b6\u05e4\u05b6\u05e9\u05c1",t:"nepe\u0161",m:"soul, life, person",g:"\u05e0 Nun"},
+{h:"\u05d4\u05b4\u05e6\u05b4\u05bc\u05d9\u05dc",t:"hi\u1e63\u1e63\u00eel",m:"(Hi.) tear away, deliver, rescue",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b8\u05e9\u05b8\u05c2\u05d0",t:"n\u0101\u015b\u0101\u02be",m:"lift, carry, bear",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b8\u05e9\u05b4\u05c2\u05d9\u05d0",t:"n\u0101\u015b\u00ee\u02be",m:"chief, leader, deputy",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b8\u05e9\u05b7\u05c1\u05e7",t:"n\u0101\u0161aq",m:"kiss",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b8\u05ea\u05b7\u05df",t:"n\u0101tan",m:"give",g:"\u05e0 Nun"},
+{h:"\u05e0\u05b8\u05ea\u05b7\u05e5",t:"n\u0101ta\u1e63",m:"tear down, destroy",g:"\u05e0 Nun"},
+// SAMEKH
+{h:"\u05e1\u05b8\u05d1\u05b7\u05d1",t:"s\u0101bab",m:"turn, go around, surround",g:"\u05e1 Samekh"},
+{h:"\u05e1\u05b8\u05d1\u05b4\u05d9\u05d1",t:"s\u0101b\u00eeb",m:"around, surrounding",g:"\u05e1 Samekh"},
+{h:"\u05e1\u05d5\u05bc\u05e1",t:"s\u00fbs",m:"horse",g:"\u05e1 Samekh"},
+{h:"\u05e1\u05d5\u05bc\u05e8",t:"s\u00fbr (root)",m:"turn aside; (Hi.) remove",g:"\u05e1 Samekh"},
+{h:"\u05e1\u05b8\u05e4\u05b7\u05e8",t:"s\u0101par",m:"count; (Pi.) tell, recount",g:"\u05e1 Samekh"},
+{h:"\u05e1\u05b5\u05e4\u05b6\u05e8",t:"s\u0113per",m:"book, scroll",g:"\u05e1 Samekh"},
+// AYIN
+{h:"\u05e2\u05b8\u05d1\u05b7\u05d3",t:"\u02bf\u0101bad",m:"serve, work",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b6\u05d1\u05b6\u05d3",t:"\u02bfebed",m:"servant, slave",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b2\u05d1\u05d5\u05b9\u05d3\u05b8\u05d4",t:"\u02bfab\u00f4d\u0101h",m:"work, labor, service",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b8\u05d1\u05b7\u05e8",t:"\u02bf\u0101bar",m:"pass over, cross, pass by",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b5\u05d1\u05b6\u05e8",t:"\u02bf\u0113ber",m:"region beyond, opposite side",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b4\u05d1\u05b0\u05e8\u05b4\u05d9",t:"\u02bfibr\u00ee",m:"Hebrew",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b7\u05d3",t:"\u02bfad",m:"until, as far as",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b5\u05d3",t:"\u02bf\u0113d",m:"witness",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b5\u05d3\u05b8\u05d4",t:"\u02bf\u0113d\u0101h",m:"congregation, gathering",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05d5\u05b9\u05d3",t:"\u02bf\u00f4d",m:"still, yet, again",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05d5\u05b9\u05dc\u05b8\u05dd",t:"\u02bf\u00f4l\u0101m",m:"eternity, forever",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b8\u05d5\u05b9\u05df",t:"\u02bf\u0101w\u00f4n",m:"iniquity, guilt",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05d5\u05bc\u05e3",t:"\u02bf\u00fbp",m:"fly",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05d5\u05b9\u05e3",t:"\u02bf\u00f4p",m:"bird, flying creature",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b9\u05d6",t:"\u02bf\u014dz",m:"strength, might",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b8\u05d6\u05b7\u05d1",t:"\u02bf\u0101zab",m:"leave, abandon",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b7\u05d9\u05b4\u05df",t:"\u02bfayin",m:"eye, spring",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b4\u05d9\u05e8",t:"\u02bf\u00eer",m:"city, town",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b7\u05dc",t:"\u02bfal",m:"upon, above, against",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b8\u05dc\u05b8\u05d4",t:"\u02bf\u0101l\u0101h",m:"go up, ascend; (Hi.) offer sacrifices",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b9\u05dc\u05b8\u05d4",t:"\u02bf\u014dl\u0101h",m:"burnt offering",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b6\u05dc\u05b0\u05d9\u05d5\u05b9\u05df",t:"\u02bfely\u00f4n",m:"the Most High, the upper",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b7\u05dd",t:"\u02bfam",m:"people, nation",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b4\u05dd",t:"\u02bfim",m:"with, together with",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b8\u05de\u05b7\u05d3",t:"\u02bf\u0101mad",m:"stand",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b7\u05de\u05bc\u05d5\u05bc\u05d3",t:"\u02bfamm\u00fbd",m:"pillar, column",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b8\u05e0\u05b8\u05d4",t:"\u02bf\u0101n\u0101h (I)",m:"answer, respond",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b8\u05e0\u05b8\u05d4",t:"\u02bf\u0101n\u0101h (II)",m:"be afflicted, humbled",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b8\u05e0\u05b4\u05d9",t:"\u02bf\u0101n\u00ee",m:"poor, humble",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b3\u05e0\u05b4\u05d9",t:"\u02bf\u014fn\u00ee",m:"poverty, affliction",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b8\u05e0\u05b8\u05df",t:"\u02bf\u0101n\u0101n",m:"cloud",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b8\u05e4\u05b8\u05e8",t:"\u02bf\u0101p\u0101r",m:"dust, dry earth",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b5\u05e5",t:"\u02bf\u0113\u1e63",m:"tree, wood",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b6\u05e6\u05b6\u05dd",t:"\u02bfe\u1e63em",m:"bone, self",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b6\u05e8\u05b6\u05d1",t:"\u02bfereb",m:"evening",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b8\u05e9\u05b8\u05c2\u05d4",t:"\u02bf\u0101\u015b\u0101h",m:"make, do",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b2\u05e9\u05b8\u05c2\u05e8\u05b8\u05d4",t:"\u02bfa\u015b\u0101r\u0101h",m:"ten",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b6\u05e9\u05b0\u05c2\u05e8\u05b4\u05d9\u05dd",t:"\u02bfesr\u00eem",m:"twenty",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b5\u05ea",t:"\u02bf\u0113t",m:"time",g:"\u05e2 Ayin"},
+{h:"\u05e2\u05b7\u05ea\u05b8\u05bc\u05d4",t:"\u02bfatt\u0101h",m:"now",g:"\u05e2 Ayin"},
+// PE
+{h:"\u05e4\u05b8\u05bc\u05d3\u05b8\u05d4",t:"p\u0101d\u0101h",m:"redeem, ransom",g:"\u05e4 Pe"},
+{h:"\u05e4\u05b6\u05bc\u05d4",t:"peh",m:"mouth",g:"\u05e4 Pe"},
+{h:"\u05d4\u05b4\u05ea\u05b0\u05e4\u05b7\u05bc\u05dc\u05b5\u05bc\u05dc",t:"hitpall\u0113l",m:"(Hitp.) pray",g:"\u05e4 Pe"},
+{h:"\u05e4\u05b5\u05bc\u05df",t:"p\u0113n",m:"lest",g:"\u05e4 Pe"},
+{h:"\u05e4\u05b8\u05bc\u05e0\u05b8\u05d4",t:"p\u0101n\u0101h",m:"turn",g:"\u05e4 Pe"},
+{h:"\u05e4\u05b8\u05bc\u05e0\u05b4\u05d9\u05dd",t:"p\u0101n\u00eem",m:"face, surface, presence",g:"\u05e4 Pe"},
+{h:"\u05e4\u05b8\u05bc\u05e2\u05b7\u05dc",t:"p\u0101\u02bfal",m:"do, make, work",g:"\u05e4 Pe"},
+{h:"\u05e4\u05b7\u05bc\u05e2\u05b7\u05dd",t:"pa\u02bfam",m:"step, occurrence, time",g:"\u05e4 Pe"},
+{h:"\u05e4\u05b8\u05bc\u05e7\u05b7\u05d3",t:"p\u0101qad",m:"attend to, visit, appoint",g:"\u05e4 Pe"},
+{h:"\u05e4\u05b7\u05bc\u05e8",t:"par",m:"young bull",g:"\u05e4 Pe"},
+{h:"\u05e4\u05b0\u05bc\u05e8\u05b4\u05d9",t:"per\u00ee",m:"fruit",g:"\u05e4 Pe"},
+{h:"\u05e4\u05b8\u05bc\u05e9\u05b7\u05c1\u05e2",t:"p\u0101\u0161a\u02bf",m:"rebel, transgress",g:"\u05e4 Pe"},
+{h:"\u05e4\u05b6\u05bc\u05e9\u05b7\u05c1\u05e2",t:"pe\u0161a\u02bf",m:"transgression, rebellion",g:"\u05e4 Pe"},
+{h:"\u05e4\u05b8\u05bc\u05ea\u05b7\u05d7",t:"p\u0101ta\u1e25",m:"open",g:"\u05e4 Pe"},
+{h:"\u05e4\u05b5\u05bc\u05ea\u05b7\u05d7",t:"peta\u1e25",m:"opening, entrance",g:"\u05e4 Pe"},
+// TSADE
+{h:"\u05e6\u05b9\u05d0\u05df",t:"\u1e63\u014d\u02ben",m:"small cattle, flock",g:"\u05e6 Tsade"},
+{h:"\u05e6\u05b8\u05d1\u05b8\u05d0",t:"\u1e63\u0101b\u0101\u02be",m:"army, host",g:"\u05e6 Tsade"},
+{h:"\u05e6\u05b7\u05d3\u05b4\u05bc\u05d9\u05e7",t:"\u1e63add\u00eeq",m:"righteous",g:"\u05e6 Tsade"},
+{h:"\u05e6\u05b8\u05d3\u05b7\u05e7",t:"\u1e63\u0101daq",m:"be in the right, be just",g:"\u05e6 Tsade"},
+{h:"\u05e6\u05b0\u05d3\u05b8\u05e7\u05b8\u05d4",t:"\u1e63ed\u0101q\u0101h",m:"righteousness",g:"\u05e6 Tsade"},
+{h:"\u05e6\u05b4\u05d5\u05b8\u05bc\u05d4",t:"\u1e63iww\u0101h",m:"(Pi.) command",g:"\u05e6 Tsade"},
+{h:"\u05e6\u05d5\u05bc\u05e8",t:"\u1e63\u00fbr",m:"rock",g:"\u05e6 Tsade"},
+{h:"\u05e6\u05b8\u05e2\u05b7\u05e7",t:"\u1e63\u0101\u02bfaq",m:"cry, call out (for help)",g:"\u05e6 Tsade"},
+{h:"\u05e6\u05b8\u05e4\u05d5\u05b9\u05df",t:"\u1e63\u0101p\u00f4n",m:"north",g:"\u05e6 Tsade"},
+{h:"\u05e6\u05b8\u05e4\u05b7\u05df",t:"\u1e63\u0101pan",m:"hide",g:"\u05e6 Tsade"},
+// QOF
+{h:"\u05e7\u05b4\u05d1\u05b5\u05bc\u05e5",t:"qibb\u0113\u1e63",m:"(Pi.) gather, collect, assemble",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b8\u05d1\u05b7\u05e8",t:"q\u0101bar",m:"bury",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b8\u05d3\u05d5\u05b9\u05e9\u05c1",t:"q\u0101d\u00f4\u0161",m:"holy",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b6\u05d3\u05b6\u05dd",t:"qedem",m:"east, ancient times",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b8\u05d3\u05b7\u05e9\u05c1",t:"q\u0101da\u0161",m:"be holy; (Pi./Hi.) consecrate",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b9\u05d3\u05b6\u05e9\u05c1",t:"q\u014dde\u0161",m:"holiness, sanctuary",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b8\u05d4\u05b7\u05dc",t:"q\u0101hal",m:"assemble",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b8\u05d4\u05b8\u05dc",t:"q\u0101h\u0101l",m:"assembly, congregation",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b4\u05d5\u05b8\u05bc\u05d4",t:"qiww\u0101h",m:"(Pi.) hope, wait for",g:"\u05e7 Qof"},
+{h:"\u05e7\u05d5\u05b9\u05dc",t:"q\u00f4l",m:"voice, sound",g:"\u05e7 Qof"},
+{h:"\u05e7\u05d5\u05bc\u05dd",t:"q\u00fbm (root)",m:"arise, stand; (Hi.) raise up",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b8\u05d8\u05b9\u05df / \u05e7\u05b8\u05d8\u05b8\u05df",t:"q\u0101\u1e6d\u014dn / q\u0101\u1e6d\u0101n",m:"small, insignificant",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b4\u05d8\u05b5\u05bc\u05e8",t:"qi\u1e6d\u1e6d\u0113r",m:"(Pi.) burn incense",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b4\u05dc\u05b5\u05bc\u05dc",t:"qill\u0113l",m:"(Pi.) curse",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b8\u05e0\u05b8\u05d4",t:"q\u0101n\u0101h",m:"acquire, buy, create",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b8\u05e6\u05b4\u05d9\u05e8",t:"q\u0101\u1e63\u00eer",m:"harvest",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b8\u05e8\u05b8\u05d0",t:"q\u0101r\u0101\u02be",m:"call, read, proclaim",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b8\u05e8\u05b7\u05d1",t:"q\u0101rab",m:"approach, draw near",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b6\u05e8\u05b6\u05d1",t:"qereb",m:"midst, inward part",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b8\u05e8\u05b0\u05d1\u05b8\u05bc\u05df",t:"qorb\u0101n",m:"offering, gift",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b8\u05e8\u05b8\u05d4",t:"q\u0101r\u0101h",m:"meet, happen, befall",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b8\u05e8\u05d5\u05b9\u05d1",t:"q\u0101r\u00f4b",m:"near",g:"\u05e7 Qof"},
+{h:"\u05e7\u05b6\u05e9\u05b6\u05c1\u05ea",t:"qe\u0161et",m:"bow",g:"\u05e7 Qof"},
+// RESH
+{h:"\u05e8\u05b8\u05d0\u05b8\u05d4",t:"r\u0101\u02be\u0101h",m:"see, perceive",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b9\u05d0\u05e9\u05c1",t:"r\u014d\u02be\u0161",m:"head, top, summit",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b4\u05d0\u05e9\u05c1\u05d5\u05b9\u05df",t:"r\u00ee\u02be\u0161\u00f4n",m:"first, former",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b5\u05d0\u05e9\u05b4\u05c1\u05d9\u05ea",t:"r\u0113\u02be\u0161\u00eet",m:"beginning, first, choicest",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b7\u05d1",t:"rab",m:"much, many, great",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b9\u05d1",t:"r\u014db",m:"multitude, abundance",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b8\u05d1\u05b7\u05d1",t:"r\u0101bab",m:"be, become many, much",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b8\u05d1\u05b8\u05d4",t:"r\u0101b\u0101h",m:"be, become many; (Hi.) make many",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b6\u05d2\u05b6\u05dc",t:"regel",m:"foot",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b8\u05d3\u05b7\u05e3",t:"r\u0101dap",m:"pursue, persecute",g:"\u05e8 Resh"},
+{h:"\u05e8\u05d5\u05bc\u05d7\u05b7",t:"r\u00fba\u1e25",m:"spirit, wind, breath",g:"\u05e8 Resh"},
+{h:"\u05e8\u05d5\u05bc\u05dd",t:"r\u00fbm (root)",m:"be high, exalted",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b9\u05d7\u05b7\u05d1",t:"r\u014d\u1e25ab",m:"breadth, width",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b4\u05d7\u05b7\u05dd",t:"ri\u1e25am",m:"(Pi.) have compassion",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b8\u05d7\u05b7\u05e7",t:"r\u0101\u1e25aq",m:"be, become far",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b4\u05d9\u05d1",t:"r\u00eeb (verb)",m:"contend, strive, dispute",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b4\u05d9\u05d1",t:"r\u00eeb",m:"dispute, lawsuit, case",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b6\u05db\u05b6\u05d1",t:"rekeb",m:"chariot",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b7\u05e2",t:"ra\u02bf",m:"bad, evil",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b5\u05e2\u05b7",t:"r\u0113a\u02bf",m:"friend, companion, fellow",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b8\u05e2\u05b8\u05d1",t:"r\u0101\u02bf\u0101b",m:"famine, hunger",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b8\u05e2\u05b8\u05d4",t:"r\u0101\u02bf\u0101h",m:"pasture, tend, shepherd",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b8\u05e2\u05b8\u05d4",t:"r\u0101\u02bf\u0101h",m:"evil, calamity, distress",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b7\u05e7",t:"raq",m:"only",g:"\u05e8 Resh"},
+{h:"\u05e8\u05b8\u05e9\u05b8\u05c1\u05e2",t:"r\u0101\u0161\u0101\u02bf",m:"wicked, guilty",g:"\u05e8 Resh"},
+// SIN
+{h:"\u05e9\u05b8\u05c2\u05d3\u05b6\u05d4",t:"\u015b\u0101deh",m:"field, land",g:"\u05e9\u05c2 Sin"},
+{h:"\u05e9\u05b8\u05c2\u05dd",t:"\u015b\u0101m (root \u05e9\u05c2\u05d9\u05dd)",m:"put, set, place",g:"\u05e9\u05c2 Sin"},
+{h:"\u05d4\u05b4\u05e9\u05b0\u05c2\u05db\u05b4\u05bc\u05d9\u05dc",t:"hi\u015bk\u00eel",m:"(Hi.) understand, have success, prosper",g:"\u05e9\u05c2 Sin"},
+{h:"\u05e9\u05b0\u05c2\u05de\u05b9\u05d0\u05dc",t:"sem\u014d\u02bel",m:"the left side, left",g:"\u05e9\u05c2 Sin"},
+{h:"\u05e9\u05b8\u05c2\u05de\u05b7\u05d7",t:"\u015b\u0101ma\u1e25",m:"rejoice",g:"\u05e9\u05c2 Sin"},
+{h:"\u05e9\u05b4\u05c2\u05de\u05b0\u05d7\u05b8\u05d4",t:"\u015bim\u1e25\u0101h",m:"joy, gladness",g:"\u05e9\u05c2 Sin"},
+{h:"\u05e9\u05b8\u05c2\u05e0\u05b5\u05d0",t:"\u015b\u0101n\u0113\u02be",m:"hate",g:"\u05e9\u05c2 Sin"},
+{h:"\u05e9\u05b8\u05c2\u05e4\u05b8\u05d4",t:"\u015b\u0101p\u0101h",m:"lip, shore, edge",g:"\u05e9\u05c2 Sin"},
+{h:"\u05e9\u05b7\u05c2\u05e8",t:"\u015bar",m:"official, chief, prince",g:"\u05e9\u05c2 Sin"},
+{h:"\u05e9\u05b8\u05c2\u05e8\u05b7\u05e3",t:"\u015b\u0101rap",m:"burn",g:"\u05e9\u05c2 Sin"},
+// SHIN
+{h:"\u05e9\u05b6\u05c1",t:"\u0161e-",m:"who, which, that (relative)",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05d0\u05b7\u05dc",t:"\u0161\u0101\u02beal",m:"ask, inquire",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b0\u05c1\u05d0\u05d5\u05b9\u05dc",t:"\u0161e\u02be\u00f4l",m:"underworld, Sheol, realm of the dead",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b4\u05c1\u05d1\u05b0\u05e2\u05b8\u05d4",t:"\u0161ib\u02bf\u0101h",m:"seven",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b4\u05c1\u05d1\u05b0\u05e2\u05b4\u05d9\u05dd",t:"\u0161ib\u02bf\u00eem",m:"seventy",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b5\u05c1\u05d1\u05b6\u05d8",t:"\u0161\u0113be\u1e6d",m:"rod, staff, tribe",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e0\u05b4\u05e9\u05b0\u05c1\u05d1\u05b7\u05bc\u05e2",t:"ni\u0161ba\u02bf",m:"(Ni.) swear",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05d1\u05b7\u05e8",t:"\u0161\u0101bar",m:"break, break in pieces",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b7\u05c1\u05d1\u05b8\u05bc\u05ea",t:"\u0161abb\u0101t",m:"Sabbath",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05c1\u05d5\u05bc\u05d1",t:"\u0161\u00fbb (root)",m:"return, turn back; (Hi.) bring back",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05c1\u05d5\u05b9\u05e8",t:"\u0161\u00f4r",m:"bull, ox, steer",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05d7\u05b7\u05d8",t:"\u0161\u0101\u1e25a\u1e6d",m:"slaughter",g:"\u05e9\u05c1 Shin"},
+{h:"\u05d4\u05b4\u05e9\u05b0\u05c1\u05d7\u05b4\u05d9\u05ea",t:"hi\u0161\u1e25\u00eet",m:"(Hi.) spoil, ruin, destroy",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b4\u05c1\u05d9\u05e8",t:"\u0161\u00eer (verb)",m:"sing",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b4\u05c1\u05d9\u05e8",t:"\u0161\u00eer",m:"song",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05db\u05b7\u05d1",t:"\u0161\u0101kab",m:"lie down",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05db\u05b7\u05d7",t:"\u0161\u0101ka\u1e25",m:"forget",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05db\u05b7\u05df",t:"\u0161\u0101kan",m:"settle down, dwell",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd",t:"\u0161\u0101l\u00f4m",m:"peace, well-being",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05dc\u05b7\u05d7",t:"\u0161\u0101la\u1e25",m:"send",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05bb\u05c1\u05dc\u05b0\u05d7\u05b8\u05df",t:"\u0161ul\u1e25\u0101n",m:"table",g:"\u05e9\u05c1 Shin"},
+{h:"\u05d4\u05b4\u05e9\u05b0\u05c1\u05dc\u05b4\u05d9\u05da\u05b0",t:"hi\u0161l\u00eek",m:"(Hi.) throw, cast",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05dc\u05b5\u05dd",t:"\u0161\u0101l\u0113m",m:"be complete, sound",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b0\u05c1\u05dc\u05b9\u05e9\u05b8\u05c1\u05d4",t:"\u0161el\u014d\u0161\u0101h",m:"three",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b0\u05c1\u05dc\u05b4\u05d9\u05e9\u05b4\u05c1\u05d9",t:"\u0161el\u00ee\u0161\u00ee",m:"third",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b0\u05c1\u05dc\u05b9\u05e9\u05b4\u05c1\u05d9\u05dd",t:"\u0161el\u014d\u0161\u00eem",m:"thirty",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b5\u05c1\u05dd",t:"\u0161\u0113m",m:"name",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05dd",t:"\u0161\u0101m",m:"there",g:"\u05e9\u05c1 Shin"},
+{h:"\u05d4\u05b4\u05e9\u05b0\u05c1\u05de\u05b4\u05d9\u05d3",t:"hi\u0161m\u00eed",m:"(Hi.) exterminate, destroy",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05de\u05b8\u05bc\u05d4",t:"\u0161\u0101mm\u0101h",m:"thither, there",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05de\u05b7\u05d9\u05b4\u05dd",t:"\u0161\u0101mayim",m:"heaven, sky",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b0\u05c1\u05de\u05b9\u05e0\u05b8\u05d4",t:"\u0161em\u014dn\u0101h",m:"eight",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05de\u05b7\u05e2",t:"\u0161\u0101ma\u02bf",m:"hear, listen, obey",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05de\u05b7\u05e8",t:"\u0161\u0101mar",m:"keep, watch, guard",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b6\u05c1\u05de\u05b6\u05e9\u05c1",t:"\u0161eme\u0161",m:"sun",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b5\u05c1\u05df",t:"\u0161\u0113n",m:"tooth",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05e0\u05b8\u05d4",t:"\u0161\u0101n\u0101h",m:"year",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b5\u05c1\u05e0\u05b4\u05d9",t:"\u0161\u0113n\u00ee",m:"second",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b0\u05c1\u05e0\u05b7\u05d9\u05b4\u05dd",t:"\u0161enayim",m:"two",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b7\u05c1\u05e2\u05b7\u05e8",t:"\u0161a\u02bfar",m:"gate",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b4\u05c1\u05e4\u05b0\u05d7\u05b8\u05d4",t:"\u0161ip\u1e25\u0101h",m:"maidservant",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05e4\u05b7\u05d8",t:"\u0161\u0101pa\u1e6d",m:"judge",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05e4\u05b7\u05da\u05b0",t:"\u0161\u0101pak",m:"pour out",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b6\u05c1\u05e7\u05b6\u05dc",t:"\u0161eqel",m:"shekel",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b6\u05c1\u05e7\u05b6\u05e8",t:"\u0161eqer",m:"lie, deception",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b4\u05c1\u05e9\u05b8\u05bc\u05c1\u05d4",t:"\u0161i\u0161\u0161\u0101h",m:"six",g:"\u05e9\u05c1 Shin"},
+{h:"\u05e9\u05b8\u05c1\u05ea\u05b8\u05d4",t:"\u0161\u0101t\u0101h",m:"drink",g:"\u05e9\u05c1 Shin"},
+// TAW
+{h:"\u05ea\u05b0\u05bc\u05d4\u05d5\u05b9\u05dd",t:"teh\u00f4m",m:"the deep, primeval ocean",g:"\u05ea Taw"},
+{h:"\u05ea\u05b0\u05bc\u05d4\u05b4\u05dc\u05b8\u05bc\u05d4",t:"tehill\u0101h",m:"praise, glory",g:"\u05ea Taw"},
+{h:"\u05ea\u05b8\u05bc\u05d5\u05b6\u05da\u05b0",t:"t\u0101wek",m:"midst, middle",g:"\u05ea Taw"},
+{h:"\u05ea\u05bc\u05d5\u05b9\u05e2\u05b5\u05d1\u05b8\u05d4",t:"t\u00f4\u02bf\u0113b\u0101h",m:"abomination",g:"\u05ea Taw"},
+{h:"\u05ea\u05bc\u05d5\u05b9\u05e8\u05b8\u05d4",t:"t\u00f4r\u0101h",m:"instruction, law",g:"\u05ea Taw"},
+{h:"\u05ea\u05b7\u05bc\u05d7\u05b7\u05ea",t:"ta\u1e25at",m:"under, instead of",g:"\u05ea Taw"},
+{h:"\u05ea\u05b8\u05bc\u05de\u05b4\u05d9\u05d3",t:"t\u0101m\u00eed",m:"continually, regularly",g:"\u05ea Taw"},
+{h:"\u05ea\u05b8\u05bc\u05de\u05b4\u05d9\u05dd",t:"t\u0101m\u00eem",m:"complete, blameless",g:"\u05ea Taw"},
+{h:"\u05ea\u05b8\u05bc\u05dd",t:"t\u0101m",m:"be complete, finished",g:"\u05ea Taw"},
+{h:"\u05ea\u05b4\u05bc\u05e2\u05b5\u05d1",t:"ti\u02bf\u0113b",m:"(Pi.) abhor, detest",g:"\u05ea Taw"},
+{h:"\u05ea\u05b0\u05bc\u05e4\u05b4\u05dc\u05b8\u05bc\u05d4",t:"tepill\u0101h",m:"prayer",g:"\u05ea Taw"},
+{h:"\u05ea\u05b8\u05bc\u05e4\u05b7\u05e9\u05c2",t:"t\u0101pa\u015b",m:"seize, capture",g:"\u05ea Taw"},
+{h:"\u05ea\u05b0\u05bc\u05e8\u05d5\u05bc\u05de\u05b8\u05d4",t:"ter\u00fbm\u0101h",m:"contribution, offering",g:"\u05ea Taw"},
+{h:"\u05ea\u05b4\u05bc\u05e9\u05b0\u05c1\u05e2\u05b8\u05d4",t:"ti\u0161\u02bf\u0101h",m:"nine",g:"\u05ea Taw"},
+];
+
+
+(function(){
+  const total = VOCAB.length;
+  document.getElementById('countBadge').textContent = total + ' cards';
+
+  // unique groups in source order
+  const groups = [];
+  VOCAB.forEach(v=>{ if(!groups.includes(v.g)) groups.push(v.g); });
+
+  let order = VOCAB.map((_,i)=>i);
+  let pointer = 0;
+  let shuffled = false;
+  let starred = new Set();
+  let flipped = false;
+
+  const els = {
+    cardWrap: document.getElementById('cardWrap'),
+    cardInner: document.getElementById('cardInner'),
+    hebWord: document.getElementById('hebWord'),
+    backHeb: document.getElementById('backHeb'),
+    pronValue: document.getElementById('pronValue'),
+    meanValue: document.getElementById('meanValue'),
+    groupTagFront: document.getElementById('groupTagFront'),
+    groupTagBack: document.getElementById('groupTagBack'),
+    posLabel: document.getElementById('posLabel'),
+    progressFill: document.getElementById('progressFill'),
+    starCount: document.getElementById('starCount'),
+    starBtn: document.getElementById('starBtn'),
+    soundBtn: document.getElementById('soundBtn'),
+    letterStrip: document.getElementById('letterStrip'),
+    shuffledNote: document.getElementById('shuffledNote'),
+  };
+
+  function buildLetterStrip(){
+    els.letterStrip.innerHTML = '';
+    groups.forEach(g=>{
+      const btn = document.createElement('button');
+      btn.className = 'letter-pill';
+      btn.type = 'button';
+      btn.textContent = g.split(' ')[0];
+      btn.title = g;
+      btn.addEventListener('click', ()=> jumpToGroup(g));
+      els.letterStrip.appendChild(btn);
+    });
+  }
+
+  function jumpToGroup(g){
+    if(shuffled){ return; }
+    const idx = VOCAB.findIndex(v=>v.g===g);
+    if(idx>=0){
+      pointer = order.indexOf(idx);
+      flipped = false;
+      render();
+      save();
+    }
+  }
+
+  function currentCard(){ return VOCAB[order[pointer]]; }
+
+  function render(){
+    const card = currentCard();
+    els.hebWord.textContent = card.h;
+    els.backHeb.textContent = card.h;
+    els.pronValue.textContent = card.t;
+    els.meanValue.textContent = card.m;
+    els.groupTagFront.textContent = card.g;
+    els.groupTagBack.textContent = card.g;
+    els.cardWrap.classList.toggle('flipped', flipped);
+    els.posLabel.textContent = (pointer+1) + ' / ' + total;
+    els.progressFill.style.width = (((pointer+1)/total)*100) + '%';
+    els.starCount.textContent = '\u2605 ' + starred.size;
+    const isStarred = starred.has(order[pointer]);
+    els.starBtn.setAttribute('aria-pressed', isStarred ? 'true' : 'false');
+    els.starBtn.textContent = isStarred ? '\u2605' : '\u2606';
+
+    els.letterStrip.classList.toggle('disabled', shuffled);
+    els.shuffledNote.style.display = shuffled ? 'block' : 'none';
+    const pills = els.letterStrip.querySelectorAll('.letter-pill');
+    pills.forEach(p=> p.classList.toggle('active', p.title===card.g && !shuffled));
+  }
+
+  function flip(){
+    stopSpeech();
+    flipped = !flipped;
+    document.body.classList.add('interacted');
+    els.cardWrap.classList.toggle('flipped', flipped);
+  }
+
+  function go(delta){
+    stopSpeech();
+    pointer = (pointer + delta + total) % total;
+    flipped = false;
+    render();
+    save();
+  }
+
+  function shuffleDeck(){
+    stopSpeech();
+    shuffled = true;
+    for(let i=order.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [order[i],order[j]]=[order[j],order[i]];
+    }
+    pointer = 0;
+    flipped = false;
+    render();
+    save();
+  }
+
+  function resetProgress(){
+    stopSpeech();
+    order = VOCAB.map((_,i)=>i);
+    shuffled = false;
+    pointer = 0;
+    flipped = false;
+    starred = new Set();
+    render();
+    save();
+  }
+
+  function toggleStar(){
+    const real = order[pointer];
+    if(starred.has(real)) starred.delete(real); else starred.add(real);
+    render();
+    save();
+  }
+
+  function showToast(msg){
+    let t = document.getElementById('toast');
+    if(!t){
+      t = document.createElement('div');
+      t.id = 'toast';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = '1';
+    clearTimeout(t._timer);
+    t._timer = setTimeout(()=>{ t.style.opacity = '0'; }, 2200);
+  }
+
+  function stopSpeech(){
+    if('speechSynthesis' in window){
+      window.speechSynthesis.cancel();
+    }
+    els.soundBtn.classList.remove('speaking');
+  }
+
+  function toPhonetic(translit){
+    let s = translit;
+    s = s.replace(/\([^)]*\)/g, '');   // drop grammatical notes e.g. "(root)", "(Hi.)"
+    s = s.split('/')[0];                // speak just the first alternate form
+    s = s.trim();
+    const map = {'\u02be':'','\u02bf':'','\u0101':'ah','\u0113':'ay','\u00ee':'ee','\u012b':'ee','\u00f4':'oh','\u00fb':'oo','\u016b':'oo','\u1e25':'kh','\u1e6d':'t','\u1e63':'ts','\u0161':'sh','\u015b':'s'};
+    s = s.replace(/[\u02be\u02bf\u0101\u0113\u00ee\u012b\u00f4\u00fb\u016b\u1e25\u1e6d\u1e63\u0161\u015b]/g, ch => (ch in map ? map[ch] : ch));
+    return s.trim();
+  }
+
+  function speakCurrent(){
+    if(!('speechSynthesis' in window)){
+      showToast("Voice playback isn't supported on this device");
+      return;
+    }
+    const card = currentCard();
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(toPhonetic(card.t));
+    utter.lang = 'en-US';
+    utter.rate = 0.8;
+    utter.onstart = () => els.soundBtn.classList.add('speaking');
+    utter.onend = () => els.soundBtn.classList.remove('speaking');
+    utter.onerror = () => els.soundBtn.classList.remove('speaking');
+    window.speechSynthesis.speak(utter);
+  }
+
+  async function save(){
+    try{
+      await window.storage.set('hebrew-flashcards-progress', JSON.stringify({
+        order, pointer, shuffled, starred: Array.from(starred)
+      }), false);
+    }catch(e){ /* storage unavailable \u2014 continue silently */ }
+  }
+
+  async function load(){
+    try{
+      const res = await window.storage.get('hebrew-flashcards-progress', false);
+      if(res && res.value){
+        const data = JSON.parse(res.value);
+        if(Array.isArray(data.order) && data.order.length===total){ order = data.order; }
+        if(typeof data.pointer==='number' && data.pointer>=0 && data.pointer<total){ pointer = data.pointer; }
+        shuffled = !!data.shuffled;
+        if(Array.isArray(data.starred)){ starred = new Set(data.starred); }
+      }
+    }catch(e){ /* first run, nothing saved yet */ }
+    render();
+  }
+
+  // events
+  els.cardInner.addEventListener('click', flip);
+  els.cardInner.addEventListener('keydown', e=>{
+    if(e.code==='Space' || e.code==='Enter'){ e.preventDefault(); flip(); }
+  });
+  document.getElementById('flipBtn').addEventListener('click', flip);
+  document.getElementById('prevBtn').addEventListener('click', ()=>go(-1));
+  document.getElementById('nextBtn').addEventListener('click', ()=>go(1));
+  document.getElementById('shuffleBtn').addEventListener('click', shuffleDeck);
+  document.getElementById('resetBtn').addEventListener('click', resetProgress);
+  els.starBtn.addEventListener('click', e=>{ e.stopPropagation(); toggleStar(); });
+  els.soundBtn.addEventListener('click', e=>{ e.stopPropagation(); speakCurrent(); });
+
+  document.addEventListener('keydown', e=>{
+    if(e.target && (e.target.tagName==='BUTTON')) return;
+    if(e.code==='ArrowLeft'){ go(-1); }
+    if(e.code==='ArrowRight'){ go(1); }
+    if(e.key==='s' || e.key==='S'){ toggleStar(); }
+  });
+
+  // swipe support
+  let touchStartX=null, touchStartY=null;
+  els.cardWrap.addEventListener('touchstart', e=>{
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, {passive:true});
+  els.cardWrap.addEventListener('touchend', e=>{
+    if(touchStartX===null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)*1.5){
+      go(dx < 0 ? 1 : -1);
+    }
+    touchStartX=null; touchStartY=null;
+  }, {passive:true});
+
+  buildLetterStrip();
+  load();
+})();
+</script>
+</body>
+</html>
